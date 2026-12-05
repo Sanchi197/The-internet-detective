@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bureau-bg: #101214;
+    --bureau-void: #080A0C;
+    --bureau-surface: #14171A;
+    --bureau-elevated: #1A1E22;
+    --bureau-border: rgba(183, 181, 172, 0.16);
+    --bureau-forest: #718A78;
+    --bureau-sage: #A3B3A4;
+    --bureau-warm-grey: #B7B5AC;
+    --bureau-amber: #C29A62;
+    --bureau-ink: #E8E6DE;
+
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bureau-void);
+    color: var(--bureau-ink);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-bureau {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Analog archive texture + subtle CRT scanlines (non-intrusive, crisp legibility) */
+.bureau-grain {
+  background-image:
+    radial-gradient(rgba(232, 230, 222, 0.035) 1px, transparent 0),
+    linear-gradient(180deg, rgba(16, 18, 20, 0.25) 0%, rgba(8, 10, 12, 0.85) 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  pointer-events: none;
+}
+
+.crt-vignette {
+  box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+@keyframes signalTear {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+  20% {
+    transform: translate3d(-3px, 0, 0);
+    filter: contrast(1.25) brightness(1.08);
+  }
+  40% {
+    transform: translate3d(3px, 1px, 0);
+    filter: hue-rotate(-8deg);
+  }
+  65% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes subtleGlitch {
+  0%, 94%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  95% {
+    transform: translate3d(-1px, 0, 0);
+    opacity: 0.9;
+  }
+  97% {
+    transform: translate3d(1px, 0, 0);
+    opacity: 0.96;
+  }
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.story-glitch {
+  animation: subtleGlitch 8s infinite;
+}
+
+.signal-distort {
+  animation: signalTear 0.36s steps(2, end) 2;
+}
+
+.terminal-caret {
+  animation: cursorBlink 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-glitch,
+  .signal-distort,
+  .terminal-caret {
+    animation: none !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom scrollbar fitting deep charcoal palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080A0C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(183, 181, 172, 0.22);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(194, 154, 98, 0.5);
+}
+
+/* React Flow dark corkboard theme overrides */
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+.react-flow__controls button {
+  background-color: #14171A !important;
+  border-color: rgba(183, 181, 172, 0.18) !important;
+  color: #E8E6DE !important;
+}
+.react-flow__controls button svg {
+  fill: currentColor !important;
+}

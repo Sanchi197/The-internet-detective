@@ -1,0 +1,8 @@
+{
+  "name": "The Internet Detective",
+  "description": "An AI-powered cyber-noir psychological thriller and digital mystery investigation game set inside The Bureau and a fictional interconnected internet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
